@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scope & MVP - Arbiter Blueprint</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+
+  <header class="site-header">
+    <div class="nav">
+      <div class="brand">Arbiter <span>Blueprint</span></div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="scope.html">Scope</a>
+        <a href="architecture.html">Architecture</a>
+        <a href="design-system.html">Design</a>
+        <a href="workstreams.html">Work</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="risks.html">Risks</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container-main">
+    <nav>
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="scope.html" class="active">Scope & MVP</a></li>
+        <li><a href="architecture.html">Architecture</a></li>
+        <li><a href="design-system.html">Design System</a></li>
+        <li><a href="workstreams.html">Workstreams</a></li>
+        <li><a href="roadmap.html">Roadmap</a></li>
+        <li><a href="risks.html">Risks & Questions</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <h1>Scope & MVP</h1>
+
+      <div class="card glass">
+        <h2>MVP Definition</h2>
+        <p>Arbiter V1 is a production-ready task router that makes intelligent dispatch decisions across multiple LLM providers. It's not fully autonomous yet, but it's smart enough to significantly improve throughput and cost.</p>
+        <blockquote>"A system that routes 80% of our work correctly without human intervention, with clear fallback paths and full observability."</blockquote>
+      </div>
+
+      <div class="card glass">
+        <h2>V1 Features (In Scope)</h2>
+
+        <h3>Core Routing</h3>
+        <ul>
+          <li><strong>Task classification:</strong> Automatic detection of task type (reasoning, general, code, image)</li>
+          <li><strong>Provider selection:</strong> Rule-based routing to Claude, OpenAI, or Gemini based on task + constraints</li>
+          <li><strong>Cost-aware dispatch:</strong> Prefer cheaper models when quality trade-offs are acceptable</li>
+          <li><strong>Latency awareness:</strong> Route to fastest available provider if user is blocking on response</li>
+          <li><strong>Rate limit handling:</strong> Detect provider quota exhaustion and fallback gracefully</li>
+        </ul>
+
+        <h3>Provider Abstraction</h3>
+        <ul>
+          <li><strong>Unified interface:</strong> Single API contract regardless of underlying provider</li>
+          <li><strong>Request translation:</strong> Normalize requests to each provider's format</li>
+          <li><strong>Response normalization:</strong> Unified response schema across all providers</li>
+          <li><strong>Error handling:</strong> Consistent error surfaces, with provider-specific details available</li>
+          <li><strong>Retry logic:</strong> Configurable exponential backoff per provider</li>
+        </ul>
+
+        <h3>Observability</h3>
+        <ul>
+          <li><strong>Routing audit trail:</strong> Every decision logged with reasoning, provider selected, fallback used</li>
+          <li><strong>Cost tracking:</strong> Per-request cost, aggregated per provider, daily/monthly totals</li>
+          <li><strong>Performance metrics:</strong> Latency, success rate, error rate per provider</li>
+          <li><strong>Dashboards:</strong> Simple web UI showing routing decisions, cost breakdown, provider health</li>
+        </ul>
+
+        <h3>Configuration & Control</h3>
+        <ul>
+          <li><strong>Routing rules:</strong> Define which task types map to which providers</li>
+          <li><strong>Cost budgets:</strong> Set monthly spend limits per provider</li>
+          <li><strong>Rate limit config:</strong> Define max QPS per provider</li>
+          <li><strong>Fallback chains:</strong> Define backup providers if primary is unavailable</li>
+          <li><strong>A/B testing:</strong> Route percentage of traffic to new models/providers for validation</li>
+        </ul>
+      </div>
+
+      <div class="card glass">
+        <h2>V2+ Features (Out of Scope for V1)</h2>
+        <ul>
+          <li><strong>ML-based classification:</strong> Train model to classify tasks more accurately</li>
+          <li><strong>Dynamic pricing optimization:</strong> Route based on real-time cost/quality curves</li>
+          <li><strong>User-specific routing:</strong> Different routing rules for different users/orgs</li>
+          <li><strong>Advanced caching:</strong> Cache repetitive requests (same input → same output)</li>
+          <li><strong>Real-time alerts:</strong> Notify on quota exhaustion, provider outages, cost spikes</li>
+          <li><strong>Open-source models:</strong> Llama, Mistral via cloud providers</li>
+        </ul>
+      </div>
+
+      <div class="card glass">
+        <h2>Ruthless Scoping Decisions</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Feature / Component</th>
+              <th>V1?</th>
+              <th>Reasoning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Basic routing (task type → provider)</td>
+              <td style="color: var(--accent);">✓ YES</td>
+              <td>Core functionality, solves immediate problem</td>
+            </tr>
+            <tr>
+              <td>Provider abstraction layer</td>
+              <td style="color: var(--accent);">✓ YES</td>
+              <td>Enables extensibility, required architecture</td>
+            </tr>
+            <tr>
+              <td>Cost tracking & dashboards</td>
+              <td style="color: var(--accent);">✓ YES</td>
+              <td>Observability is non-negotiable for a routing system</td>
+            </tr>
+            <tr>
+              <td>Fallback logic</td>
+              <td style="color: var(--accent);">✓ YES</td>
+              <td>Critical for reliability, defines resilience guarantees</td>
+            </tr>
+            <tr>
+              <td>ML-based task classification</td>
+              <td style="color: var(--accent-2);">✗ NO</td>
+              <td>Rule-based classification works for v1. ML is v2+</td>
+            </tr>
+            <tr>
+              <td>Real-time alerts</td>
+              <td style="color: var(--accent-2);">✗ NO</td>
+              <td>Logging + basic dashboard sufficient for v1</td>
+            </tr>
+            <tr>
+              <td>Open-source model providers</td>
+              <td style="color: var(--accent-2);">✗ NO</td>
+              <td>Adds infrastructure burden. Prove core system first</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card glass">
+        <h2>What "Done" Looks Like (V1)</h2>
+        <ul>
+          <li style="color: var(--accent);">✓ Arbiter running in production handling real requests</li>
+          <li style="color: var(--accent);">✓ Claude, OpenAI, Gemini integrated and routable</li>
+          <li style="color: var(--accent);">✓ Routing decisions logged with audit trail</li>
+          <li style="color: var(--accent);">✓ Cost tracking accurate and visible on dashboard</li>
+          <li style="color: var(--accent);">✓ Fallback working (provider quota exhaustion handled gracefully)</li>
+          <li style="color: var(--accent);">✓ Team able to adjust routing rules without deploying code</li>
+          <li style="color: var(--accent);">✓ Documentation complete (API spec, operational runbook, example integrations)</li>
+          <li style="color: var(--accent);">✓ At least 80% of requests routing to intended provider (success metric)</li>
+        </ul>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

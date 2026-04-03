@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arbiter Blueprint - Intelligent Task Routing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+
+  <header class="site-header">
+    <div class="nav">
+      <div class="brand">Arbiter <span>Blueprint</span></div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="scope.html">Scope</a>
+        <a href="architecture.html">Architecture</a>
+        <a href="design-system.html">Design</a>
+        <a href="workstreams.html">Work</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="risks.html">Risks</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container-main">
+    <nav>
+      <ul>
+        <li><a href="index.html" class="active">Overview</a></li>
+        <li><a href="scope.html">Scope & MVP</a></li>
+        <li><a href="architecture.html">Architecture</a></li>
+        <li><a href="design-system.html">Design System</a></li>
+        <li><a href="workstreams.html">Workstreams</a></li>
+        <li><a href="roadmap.html">Roadmap</a></li>
+        <li><a href="risks.html">Risks & Questions</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <div class="status-badge status-review">Under Review</div>
+      <h1>Arbiter</h1>
+      <p style="font-size: 1.05rem; color: var(--muted); margin-bottom: 28px;">Intelligent task router for Dark Matter Systems. Optimizes LLM provider selection, removes API bottlenecks, improves unit economics.</p>
+
+      <div class="card glass">
+        <h2>Project Charter</h2>
+        <p><strong>Arbiter</strong> is an intelligent task router that evaluates incoming AI work and dispatches it to the optimal LLM provider based on task characteristics, cost, performance, and API constraints.</p>
+
+        <h3>Problem Statement</h3>
+        <p>Claude API rate limits and quotas are constraining throughput. We need to split load across multiple providers (Claude, OpenAI, Gemini, etc.), route tasks intelligently to minimize cost and maximize performance, handle provider-specific constraints, and provide observability into routing decisions.</p>
+
+        <h3>Why It Matters</h3>
+        <p>This is a foundational infrastructure project. A smarter routing system:</p>
+        <ul>
+          <li><strong>Solves a real constraint</strong> — removes API bottlenecks that would otherwise limit every downstream project</li>
+          <li><strong>Improves unit economics</strong> — optimizes cost per task, which compounds across all products</li>
+          <li><strong>Increases reliability</strong> — graceful degradation when providers have issues</li>
+          <li><strong>Enables scale</strong> — can add new providers/models without reshuffling all downstream code</li>
+        </ul>
+
+        <h3>Project Type</h3>
+        <p><strong>Foundational / Infrastructure</strong> — Not directly revenue-generating. Builds once, provides leverage indefinitely.</p>
+      </div>
+
+      <div class="card glass">
+        <h2>Quick Facts</h2>
+        <table>
+          <tbody>
+            <tr>
+              <td><strong>Owner</strong></td>
+              <td>Markus Corvus (design), Rafa (engineering)</td>
+            </tr>
+            <tr>
+              <td><strong>Initial Providers</strong></td>
+              <td>Claude, OpenAI, Gemini</td>
+            </tr>
+            <tr>
+              <td><strong>Core Task Types</strong></td>
+              <td>Reasoning, general/fast, image generation, code</td>
+            </tr>
+            <tr>
+              <td><strong>V1 Timeline</strong></td>
+              <td>4-6 weeks from Blueprint approval to production</td>
+            </tr>
+            <tr>
+              <td><strong>Tech Stack</strong></td>
+              <td>Python (async), Redis (state/cache), PostgreSQL (logging)</td>
+            </tr>
+            <tr>
+              <td><strong>Deployment</strong></td>
+              <td>Docker container, single service initially, containerized for horizontal scale</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card glass">
+        <h2>Core Principles</h2>
+        <ul>
+          <li><strong>Smart, not magic.</strong> Routing decisions are based on clear, observable rules. No black-box ML (yet).</li>
+          <li><strong>Explicit over implicit.</strong> Fallback behavior, cost budgets, and rate limit handling are configured, not guessed.</li>
+          <li><strong>Observable.</strong> Every routing decision is logged with reasoning. Cost and performance metrics are visible.</li>
+          <li><strong>Extensible.</strong> Adding a new provider or task type should require minimal changes to core routing logic.</li>
+          <li><strong>Resilient.</strong> Provider outages or quota exhaustion should not break the system. Fallbacks work gracefully.</li>
+        </ul>
+      </div>
+
+      <div class="card glass">
+        <h2>Team Structure</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Role</th>
+              <th>Person</th>
+              <th>Responsibility</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Project Lead</strong></td>
+              <td>Greg Rovelo</td>
+              <td>Vision, priority, oversight, team sync</td>
+            </tr>
+            <tr>
+              <td><strong>Architect</strong></td>
+              <td>Markus Corvus</td>
+              <td>Design, spec, continuity, documentation</td>
+            </tr>
+            <tr>
+              <td><strong>Engineering</strong></td>
+              <td>Rafa</td>
+              <td>Implementation, testing, deployment</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card glass">
+        <h2>Success Criteria</h2>
+        <ul>
+          <li><strong>API throughput:</strong> Support 2x current Claude-only load without hitting provider limits</li>
+          <li><strong>Cost efficiency:</strong> 15-20% reduction in cost-per-task vs. single-provider routing</li>
+          <li><strong>Reliability:</strong> 99.5% uptime; graceful degradation if a provider fails</li>
+          <li><strong>Observability:</strong> Full routing audit trail; cost tracking per provider; latency metrics</li>
+          <li><strong>Extensibility:</strong> New provider added in &lt;2 hours engineering time (mostly config)</li>
+        </ul>
+      </div>
+
+      <div class="card glass">
+        <h2>Navigation</h2>
+        <div class="grid">
+          <div class="grid-item">
+            <h3>Scope & MVP</h3>
+            <p>What's building in v1, what's deferred, feature breakdown. Read this to understand ruthless scoping decisions.</p>
+            <p style="margin-top: 14px;"><a href="scope.html">→ View Scope</a></p>
+          </div>
+          <div class="grid-item">
+            <h3>Architecture</h3>
+            <p>System design, data model, API spec, provider abstraction, routing logic. How it fits into Dark Matter Systems.</p>
+            <p style="margin-top: 14px;"><a href="architecture.html">→ View Architecture</a></p>
+          </div>
+          <div class="grid-item">
+            <h3>Design System</h3>
+            <p>Component specs, API contracts, routing decision matrix, observability schema. Implementation spec.</p>
+            <p style="margin-top: 14px;"><a href="design-system.html">→ View Design System</a></p>
+          </div>
+          <div class="grid-item">
+            <h3>Workstreams</h3>
+            <p>Build sequencing, dependencies, what can parallelize. Foundation vs. dependent work.</p>
+            <p style="margin-top: 14px;"><a href="workstreams.html">→ View Workstreams</a></p>
+          </div>
+          <div class="grid-item">
+            <h3>Roadmap</h3>
+            <p>Phased milestones, timeline, what's in each phase. V1, V1.1, V2 scoping.</p>
+            <p style="margin-top: 14px;"><a href="roadmap.html">→ View Roadmap</a></p>
+          </div>
+          <div class="grid-item">
+            <h3>Risks & Questions</h3>
+            <p>Highest-risk areas, unknowns, decisions needed. Mitigation strategies.</p>
+            <p style="margin-top: 14px;"><a href="risks.html">→ View Risks</a></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card glass">
+        <h2>Next Steps</h2>
+        <ol>
+          <li>Review this Blueprint (all pages)</li>
+          <li>Surface questions or changes</li>
+          <li>Get team sign-off on scope and architecture</li>
+          <li>Rafa defines engineering sprint</li>
+          <li>Engineering begins on WS-1 (foundation/core)</li>
+        </ol>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

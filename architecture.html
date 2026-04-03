@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Architecture - Arbiter Blueprint</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+  <header class="site-header">
+    <div class="nav">
+      <div class="brand">Arbiter <span>Blueprint</span></div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="scope.html">Scope</a>
+        <a href="architecture.html">Architecture</a>
+        <a href="design-system.html">Design</a>
+        <a href="workstreams.html">Work</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="risks.html">Risks</a>
+      </div>
+    </div>
+  </header>
+  <div class="container-main">
+    <nav>
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="scope.html">Scope & MVP</a></li>
+        <li><a href="architecture.html" class="active">Architecture</a></li>
+        <li><a href="design-system.html">Design System</a></li>
+        <li><a href="workstreams.html">Workstreams</a></li>
+        <li><a href="roadmap.html">Roadmap</a></li>
+        <li><a href="risks.html">Risks & Questions</a></li>
+      </ul>
+    </nav>
+    <main>
+      <h1>Architecture & System Design</h1>
+      <div class="card glass">
+        <h2>High-Level System Design</h2>
+        <p>Consumers (OpenClaw, Products) → Arbiter Router Service → Provider Abstraction Layer → Claude/OpenAI/Gemini APIs</p>
+        <p>Observability: PostgreSQL (audit logs), Redis (cache/state), Admin Dashboard</p>
+      </div>
+      <div class="card glass">
+        <h2>Technology Stack</h2>
+        <table>
+          <thead><tr><th>Layer</th><th>Technology</th><th>Rationale</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Language</strong></td><td>Python 3.11+</td><td>Fast, async-first, strong LLM ecosystem</td></tr>
+            <tr><td><strong>Framework</strong></td><td>FastAPI</td><td>Modern, async-first, built-in validation</td></tr>
+            <tr><td><strong>Database</strong></td><td>PostgreSQL</td><td>Durable, queryable, good for analytics/audit</td></tr>
+            <tr><td><strong>Cache/State</strong></td><td>Redis</td><td>Fast, enables rate limit tracking, provider health</td></tr>
+            <tr><td><strong>Deployment</strong></td><td>Docker</td><td>Reproducible, works anywhere, easy to scale</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card glass">
+        <h2>Core Components</h2>
+        <h3>1. Request Router</h3>
+        <p>Entry point. Receives requests, validates, classifies task, selects provider, logs decision.</p>
+        <h3>2. Task Classifier</h3>
+        <p>Determines task type (reasoning, general, code, image, etc.) using rule-based heuristics in V1.</p>
+        <h3>3. Provider Abstraction Layer</h3>
+        <p>Unified interface hiding provider-specific details. Normalizes requests/responses, handles errors, implements retry logic.</p>
+        <h3>4. Routing Engine</h3>
+        <p>Decides which provider to use based on task, cost, and constraints. Implements fallback logic.</p>
+        <h3>5. Observability Engine</h3>
+        <p>Logs every decision with audit trail, cost tracking, performance metrics, and health monitoring.</p>
+        <h3>6. Admin API & Dashboard</h3>
+        <p>Configuration management (live reconfig without redeploy), cost breakdowns, provider health status.</p>
+      </div>
+      <div class="card glass">
+        <h2>Resilience & Fallback Strategy</h2>
+        <h3>Provider Quota Exhaustion</h3>
+        <ul>
+          <li>Detect API error indicating quota hit</li>
+          <li>Mark provider unavailable in Redis cache</li>
+          <li>Automatically retry same request with next provider in fallback chain</li>
+          <li>Log original error + fallback attempt</li>
+        </ul>
+        <h3>Provider Outage</h3>
+        <ul>
+          <li>Timeout on provider request → move to fallback</li>
+          <li>Track consecutive failures per provider</li>
+          <li>Temporarily remove from rotation if failure rate exceeds threshold</li>
+        </ul>
+        <h3>Cost Budget Exceeded</h3>
+        <ul>
+          <li>Track cumulative cost per provider per day</li>
+          <li>If budget exceeded, block further requests to that provider</li>
+          <li>Route to alternative provider or queue with backpressure</li>
+        </ul>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
